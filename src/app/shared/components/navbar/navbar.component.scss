@@ -1,0 +1,106 @@
+.xp-nav-window {
+  background: var(--xp-surface);
+  border: 2px solid var(--xp-border);
+  border-top: 2px solid var(--xp-inner-light);
+  border-left: 2px solid var(--xp-inner-light);
+  box-shadow:
+    2px 0 0 0 #0a246a,
+    0 2px 0 0 #0a246a,
+    2px 2px 0 0 rgba(0, 0, 0, 0.15);
+  border-radius: 8px 8px 0 0;
+  overflow: hidden;
+  align-self: center;
+  margin-bottom: 16px;
+}
+
+.xp-nav-title-bar {
+  background: linear-gradient(
+    180deg,
+    var(--xp-title-highlight) 0%,
+    var(--xp-title-left) 6%,
+    var(--xp-title-right) 50%,
+    var(--xp-title-left) 100%
+  );
+  color: #fff;
+  padding: 4px 6px 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 30px;
+  font-weight: 600;
+  font-size: 12px;
+  text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.3);
+  border-bottom: 1px solid var(--xp-title-left);
+}
+
+.xp-nav-title {
+  flex: 1;
+}
+
+.xp-nav-controls {
+  display: flex;
+  gap: 1px;
+}
+
+.xp-nav-controls button {
+  width: 21px;
+  height: 21px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  padding: 0;
+  border-radius: 2px;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.xp-nav-controls .xp-btn-minimize {
+  background: linear-gradient(180deg, #ffd965 0%, var(--xp-minimize) 50%, #e5a800 100%);
+  border-color: #b8860b;
+}
+
+.xp-nav-controls .xp-btn-maximize {
+  background: linear-gradient(180deg, #7cd878 0%, var(--xp-maximize) 50%, #3d9e39 100%);
+  border-color: #2d7a2d;
+}
+
+.xp-nav-controls .xp-btn-close {
+  background: linear-gradient(180deg, #ff8a80 0%, var(--xp-close) 50%, #c42d2d 100%);
+  border-color: #a62d2d;
+}
+
+.xp-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px 12px;
+  background: var(--xp-surface);
+  border: 1px solid var(--xp-button-shadow);
+  border-top: none;
+  border-radius: 0 0 6px 6px;
+}
+
+.xp-nav-tab {
+  font-family: var(--font-xp);
+  font-size: 11px;
+  padding: 5px 12px;
+  border: 1px solid var(--xp-button-dark);
+  border-top-color: var(--xp-button-highlight);
+  border-left-color: var(--xp-button-highlight);
+  background: linear-gradient(180deg, #fff 0%, var(--xp-button-face) 35%, var(--xp-button-shadow) 100%);
+  cursor: pointer;
+  text-decoration: none;
+  color: #000;
+  border-radius: 3px;
+  white-space: nowrap;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.xp-nav-tab:hover {
+  background: linear-gradient(180deg, #fff 0%, #e8e4d8 35%, #c4c0b4 100%);
+}
+
+.xp-nav-tab.active {
+  background: linear-gradient(180deg, #7a9ed3 0%, var(--xp-selected) 100%);
+  color: #fff;
+  border-color: var(--xp-selected);
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, 0.2);
+}

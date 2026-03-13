@@ -1,0 +1,40 @@
+@if (showLoader()) {
+  <div class="loader-overlay">
+    <div class="loader-window">
+      <div class="loader-content">
+        <img src="assets/Logo Angular.png" alt="Angular" class="loader-logo-img">
+        <div class="loader-logo">
+          <p class="loader-mid">Angular</p>
+          <p class="loader-bottom">Version {{ angularVersion }}</p>
+        </div>
+      </div>
+      <div class="loader-bar-container">
+        <div class="loader-bar-box"></div>
+        <div class="loader-bar-box"></div>
+        <div class="loader-bar-box"></div>
+      </div>
+    </div>
+  </div>
+}
+<div class="container">
+  <nav class="main-nav">
+    <div class="main-nav-header">
+      <img src="assets/Logo Windows.png" class="main-nav-logo xp-logo" alt="">
+      <span class="main-nav-title">Start Menu / Navigation</span>
+      <div class="main-nav-controls">
+        <button type="button" class="nav-btn-minimize" aria-label="Minimize"></button>
+        <button type="button" class="nav-btn-maximize" aria-label="Maximize"></button>
+        <button type="button" class="nav-btn-close" aria-label="Close"></button>
+      </div>
+    </div>
+    <ul class="main-nav-tabs">
+      <li><a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" appRouteBlur>Inicio</a></li>
+      <li><a routerLink="/about" routerLinkActive="active" appRouteBlur>Perfil profesional</a></li>
+      <li><a routerLink="/technologies" routerLinkActive="active" appRouteBlur>Tecnologías</a></li>
+      <li><a routerLink="/contact" routerLinkActive="active" appRouteBlur>Contacto</a></li>
+    </ul>
+  </nav>
+  <main class="page-content xp-scrollbar" [@routeTransition]="transition.routeState()">
+    <router-outlet></router-outlet>
+  </main>
+</div>

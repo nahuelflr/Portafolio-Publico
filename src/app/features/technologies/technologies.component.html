@@ -1,0 +1,106 @@
+<div class="interests-page">
+  <section class="notepad-section interests-notepad xp-window-frame">
+    <div class="notepad-title-bar xp-title-bar">
+      <img src="assets/Notepad Logo.png" class="xp-title-bar-logo xp-logo" alt="">
+      <span class="xp-title-bar-title">Intereses.txt - Notepad</span>
+      <div class="xp-title-bar-controls">
+        <button type="button" class="nav-btn-minimize" aria-label="Minimize"></button>
+        <button type="button" class="nav-btn-maximize" aria-label="Maximize"></button>
+        <button type="button" class="nav-btn-close" aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="notepad-menubar">
+      <span class="notepad-menu-item">File</span>
+      <span class="notepad-menu-item">Edit</span>
+      <span class="notepad-menu-item">Format</span>
+      <span class="notepad-menu-item">View</span>
+      <span class="notepad-menu-item">Help</span>
+    </div>
+    <div class="notepad-content xp-inset-box xp-scrollbar">
+      <p class="notepad-intro">Tecnologías y herramientas con las que trabajo:</p>
+      <ul class="notepad-list">
+        <li><strong>Angular:</strong> desarrollo de interfaces dinámicas, componentes reutilizables y optimización con Lazy Loading.</li>
+        <li><strong>RxJS:</strong> manejo reactivo de datos y flujos asíncronos en aplicaciones Angular.</li>
+        <li><strong>Bootstrap:</strong> maquetación responsive y diseño de interfaces.</li>
+        <li><strong>TypeScript:</strong> tipado estático y buenas prácticas en el frontend.</li>
+        <li><strong>.NET Core:</strong> APIs REST, gestión de parámetros y serialización de datos.</li>
+        <li><strong>SQL Server:</strong> stored procedures, modificación de tablas y optimización de queries.</li>
+        <li><strong>Git:</strong> control de versiones y trabajo en equipo.</li>
+        <li><strong>Angular Material y PrimeNG:</strong> componentes de UI y diseño consistente.</li>
+        <li><strong>Tailwind CSS:</strong> utilidades y estilos ágiles en proyectos web.</li>
+        <li><strong>Metodologías Agile/Scrum:</strong> trabajo en ciclos iterativos con equipos multidisciplinarios.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="interests-control-panel xp-window-frame">
+    <div class="control-panel-title-bar xp-title-bar">
+      <img src="assets/Logo Controlpanel.png" class="xp-title-bar-logo xp-logo" alt="">
+      <span class="xp-title-bar-title">Control Panel (Tecnologías)</span>
+      <div class="xp-title-bar-controls">
+        <button type="button" class="nav-btn-minimize" aria-label="Minimize"></button>
+        <button type="button" class="nav-btn-maximize" aria-label="Maximize"></button>
+        <button type="button" class="nav-btn-close" aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="notepad-menubar">
+      <span class="notepad-menu-item">File</span>
+      <span class="notepad-menu-item">Edit</span>
+      <span class="notepad-menu-item">View</span>
+      <span class="notepad-menu-item">Favorites</span>
+      <span class="notepad-menu-item">Tools</span>
+      <span class="notepad-menu-item">Help</span>
+    </div>
+    <div class="cp-toolbar">
+      <button type="button" class="cp-tool-btn" title="Back">Back</button>
+      <button type="button" class="cp-tool-btn" title="Forward">Forward</button>
+      <button type="button" class="cp-tool-btn" title="Up">Up</button>
+      <button type="button" class="cp-tool-btn" title="Search">Search</button>
+      <button type="button" class="cp-tool-btn" title="Folders">Folders</button>
+      <span class="cp-tool-views">Views</span>
+    </div>
+    <div class="cp-address-row">
+      <span class="cp-address-label">Address</span>
+      <span class="cp-address">Control Panel</span>
+      <button type="button" class="cp-go-btn">Go</button>
+    </div>
+    <div class="cp-body">
+      <aside class="cp-sidebar">
+        <div class="cp-sidebar-section">
+          <span class="cp-sidebar-title">Control Panel</span>
+          <a class="cp-sidebar-link">Switch to Category View</a>
+        </div>
+        <div class="cp-sidebar-seealso">
+          @if (showSeeAlsoArrow()) {
+            <span class="cp-seealso-arrow-wrap" aria-hidden="true">
+              <img src="assets/Flecha.png" alt="" class="cp-seealso-arrow">
+            </span>
+          }
+          <span class="cp-seealso-title">See Also</span>
+          <a class="cp-category-link" href="#" [class.active]="selectedCategory() === 'frontend'" (click)="setCategory('frontend'); $event.preventDefault()">Frontend</a>
+          <a class="cp-category-link" href="#" [class.active]="selectedCategory() === 'backend'" (click)="setCategory('backend'); $event.preventDefault()">Backend</a>
+          <a class="cp-category-link" href="#" [class.active]="selectedCategory() === 'data'" (click)="setCategory('data'); $event.preventDefault()">Datos</a>
+          <a class="cp-category-link" href="#" [class.active]="selectedCategory() === 'cicd'" (click)="setCategory('cicd'); $event.preventDefault()">CI / CD</a>
+        </div>
+      </aside>
+      <div class="cp-content">
+        @for (cat of categories; track cat) {
+          <div
+            class="cp-app-grid-wrapper xp-scrollbar"
+            [class.cp-panel-visible]="selectedCategory() === cat">
+            <div class="cp-app-grid">
+              @for (app of getAppsFor(cat); track app.name) {
+                <div class="cp-app-item">
+                  <div class="cp-app-icon">
+                    <img [src]="app.logo" [alt]="app.name" class="xp-logo">
+                  </div>
+                  <span class="cp-app-label">{{ app.name }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </section>
+</div>

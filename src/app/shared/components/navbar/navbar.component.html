@@ -1,0 +1,17 @@
+<div class="xp-nav-window">
+  <div class="xp-nav-title-bar">
+    <span class="xp-nav-title">Start Menu / Navigation</span>
+    <div class="xp-nav-controls">
+      <button type="button" class="xp-btn-minimize" aria-label="Minimize"></button>
+      <button type="button" class="xp-btn-maximize" aria-label="Maximize"></button>
+      <button type="button" class="xp-btn-close" aria-label="Close"></button>
+    </div>
+  </div>
+  <div class="xp-nav-tabs">
+    @for (item of navItems; track item.path) {
+      <a [routerLink]="item.path" routerLinkActive="active" class="xp-nav-tab" [routerLinkActiveOptions]="{ exact: item.path === '/home' }">
+        {{ item.label }}
+      </a>
+    }
+  </div>
+</div>

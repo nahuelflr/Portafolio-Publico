@@ -1,0 +1,163 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.about-me {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfc 100%);
+  border: 1px solid #0055ea;
+  border-radius: 8px 8px 3px 3px;
+  box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  margin-bottom: 0;
+  padding: 0;
+  width: 100%;
+  max-width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.wordpad-window {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #e4e4e4;
+}
+
+.about-me-title-bar {
+  margin-bottom: 0;
+}
+
+
+.wordpad-menubar {
+  background: #e4e4e4;
+  padding: 2px 5px;
+  border-bottom: 1px solid #a0a0a0;
+  font-size: 11px;
+  display: flex;
+  gap: 10px;
+}
+
+.wordpad-toolbar {
+  padding: 5px;
+  border-bottom: 1px solid #a0a0a0;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  background: #e4e4e4;
+}
+
+.wp-tool-btn {
+  width: 22px;
+  height: 22px;
+  background: #f0f0f0;
+  border: 1px solid #808080;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.wp-tool-sep {
+  width: 1px;
+  background: #aaa;
+  margin: 0 5px;
+  height: 20px;
+}
+
+.wp-font-select,
+.wp-size-select {
+  font-size: 10px;
+  height: 20px;
+}
+
+.wordpad-ruler {
+  height: 15px;
+  background: #fff;
+  border-bottom: 1px solid #000;
+  margin: 2px 5px;
+  position: relative;
+  background-image: repeating-linear-gradient(90deg, #000 0, #000 1px, transparent 1px, transparent 10px);
+}
+
+.wordpad-body {
+  background: white;
+  margin: 5px;
+  padding: 20px 40px;
+  min-height: 200px;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px inset #ccc;
+  font-family: 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.4;
+  color: black;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+
+  p {
+    margin: 0 0 1em;
+  }
+}
+
+.wordpad-heading {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.wordpad-subheading {
+  font-size: 18px;
+  font-weight: bold;
+  margin-top: 1.2em;
+  margin-bottom: 0.6em;
+}
+
+.wordpad-job-title {
+  font-weight: bold;
+  margin-bottom: 0.2em;
+}
+
+.wordpad-job-date {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 0.4em;
+}
+
+.wordpad-list {
+  list-style-type: square;
+  margin-left: 20px;
+  margin-bottom: 1em;
+
+  li {
+    margin-bottom: 0.5em;
+  }
+}
+
+.wordpad-edu {
+  list-style-type: disc;
+}
+
+.wordpad-signature {
+  text-align: right;
+  font-family: 'Tahoma', 'Verdana', sans-serif;
+  margin-top: 2em;
+  font-size: 0.95em;
+  color: #444;
+}
+
+@media (max-width: 768px) {
+  .wordpad-body {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
